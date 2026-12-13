@@ -1,0 +1,23 @@
+<div style="display: flex; align-items: center; margin-left: auto; padding-right: 16px;">
+  <label for="easy-mode-toggle" style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: bold; font-size: 14px; color: #ffd700; user-select: none;">
+    <input type="checkbox" id="easy-mode-toggle" style="width: 18px; height: 18px; accent-color: #ffd700; cursor: pointer;">
+    <span>Easy Mode</span>
+  </label>
+</div>
+
+<script>
+  const toggle = document.getElementById('easy-mode-toggle');
+  if (localStorage.getItem('mobiusEasyMode') === 'true') {
+    document.body.classList.add('easy-mode');
+    toggle.checked = true;
+  }
+  toggle.addEventListener('change', function() {
+    if (this.checked) {
+      document.body.classList.add('easy-mode');
+      localStorage.setItem('mobiusEasyMode', 'true');
+    } else {
+      document.body.classList.remove('easy-mode');
+      localStorage.setItem('mobiusEasyMode', 'false');
+    }
+  });
+</script>
